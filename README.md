@@ -42,32 +42,37 @@ Sur Mac ou Linux, il peut falloir écrire `python3` au lieu de `python`.
 
 Nous avons aussi testé le programme sur Google Colab (colab.research.google.com), qui fonctionne dans un navigateur, même sur iPad, sans rien installer. Il nous a fallu créer trois cellules dans un nouveau notebook.
 
-Cellule 1 : importer le fichier CSV
+Cellule 1 créée avec :
 
 ```python
 from google.colab import files
-import os, shutil, sys
+import os, shutil
 
 os.makedirs("input", exist_ok=True)
-for name in files.upload():
-    shutil.move(name, "input/data_real.csv")
-
-sys.argv = ["antibio_tech.py", "data_real.csv"]
+for nom in files.upload():
+    shutil.move(nom, "input/data_real.csv")
 ```
 
-Une fenêtre s'ouvre pour choisir le fichier CSV, qui est copié dans `input/` sous le nom `data_real.csv`. La dernière ligne remplace la commande tapée dans un terminal : elle donne au programme le nom du fichier, sans modifier le code.
+Dans cette cellule on importe le fichier CSV.
+On a changé dans notre code :
 
-Cellule 2 : exécuter le programme
+```python
+file_name = sys.argv[1]
+```
+par
 
-Coller tout le contenu de `antibio_tech.py` dans la cellule et l'exécuter.
+```python
+file_name = "data_real.csv"
+```
 
-Cellule 3 : afficher les graphiques
+On crée la cellule 2 avec notre code entier.
+Puis on crée la cellule 3 pour pouvoir afficher le code avec :
 
 ```python
 from IPython.display import Image, display
 
-for name in ["fecal", "cecal", "ileal"]:
-    display(Image("images/" + name + ".png"))
+for nom in ["fecal", "cecal", "ileal"]:
+    display(Image("images/" + nom + ".png"))
 ```
 
 Les graphiques obtenus sont présentés dans la partie Résultats.
