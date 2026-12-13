@@ -38,6 +38,40 @@ Sur Mac ou Linux, il peut falloir écrire `python3` au lieu de `python`.
 
 À la fin, le message `Done: see the 'output' and 'images' folders.` s'affiche. Si on relance le programme, les anciens fichiers de `output/` et `images/` sont remplacés.
 
+# Exécution sur Google Colab
+
+Nous avons aussi testé le programme sur Google Colab (colab.research.google.com), qui fonctionne dans un navigateur, même sur iPad, sans rien installer. Il nous a fallu créer trois cellules dans un nouveau notebook.
+
+Cellule 1 : importer le fichier CSV
+
+```python
+from google.colab import files
+import os, shutil, sys
+
+os.makedirs("input", exist_ok=True)
+for name in files.upload():
+    shutil.move(name, "input/data_real.csv")
+
+sys.argv = ["antibio_tech.py", "data_real.csv"]
+```
+
+Une fenêtre s'ouvre pour choisir le fichier CSV, qui est copié dans `input/` sous le nom `data_real.csv`. La dernière ligne remplace la commande tapée dans un terminal : elle donne au programme le nom du fichier, sans modifier le code.
+
+Cellule 2 : exécuter le programme
+
+Coller tout le contenu de `antibio_tech.py` dans la cellule et l'exécuter.
+
+Cellule 3 : afficher les graphiques
+
+```python
+from IPython.display import Image, display
+
+for name in ["fecal", "cecal", "ileal"]:
+    display(Image("images/" + name + ".png"))
+```
+
+Les graphiques obtenus sont présentés dans la partie Résultats.
+
 # Fichier d'entrée
 
 Le séparateur de colonnes est le point-virgule `;`. Le programme utilise ces colonnes :
